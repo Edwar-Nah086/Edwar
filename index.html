@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explora un catálogo demostrativo de ingredientes y prepara tu propia lista de cotización.">
+    <meta name="theme-color" content="#f7f5ed">
+    <title>Materia — El origen de lo bueno</title>
+    <link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/products.js" defer></script>
+    <script src="assets/catalog-core.js" defer></script>
+    <script src="assets/app.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand" aria-label="Materia, inicio">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 30C8 15 15 8 31 8c0 14-7 23-23 22Z" fill="currentColor"/><path d="M11 27 26 13" stroke="#f7f5ed" stroke-width="2" stroke-linecap="round"/><path d="M12 16c-4-3-7-4-10-3 0 8 3 13 7 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+                <span>materia<span class="brand-dot">.</span><small>CATÁLOGO DEMO</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Navegación principal">
+                <a href="#catalogo">Catálogo</a>
+                <a href="#como-funciona">Cómo funciona</a>
+            </nav>
+            <button class="quote-button" type="button" id="open-quote" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Mi lista</span><span class="quote-count" id="quote-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="status-dot"></span> INGREDIENTES · CATÁLOGO DIGITAL</div>
+                <h1 id="hero-title">El origen de <em>lo bueno.</em></h1>
+                <p>Descubre ingredientes para crear, transformar y dar vida a nuevas ideas. Explora nuestra selección y construye tu lista de cotización a tu ritmo.</p>
+                <a class="primary-button" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+                <div class="hero-meta"><span><strong id="product-count">8</strong> ingredientes</span><span><strong>2</strong> familias</span><span><strong>∞</strong> ideas</span></div>
+            </div>
+            <div class="hero-art">
+                <div class="hero-art-label"><span>01 / SELECCIÓN NATURAL</span><span>EST. 2026</span></div>
+                <img src="assets/images/hero.svg" alt="Ilustración editorial de cocos, hojas y semillas sobre formas geométricas cálidas" width="760" height="600" fetchpriority="high">
+                <div class="hero-art-footer"><div><span class="art-kicker">DE LA NATURALEZA A TU PROYECTO</span><strong>Materia prima, nuevas posibilidades.</strong></div><span class="art-stamp" aria-hidden="true">M<span>✦</span></span></div>
+            </div>
+        </section>
+
+        <section id="catalogo" class="catalog-section container" aria-labelledby="catalog-title">
+            <div class="section-top">
+                <div><div class="eyebrow"><span class="short-rule"></span> LA COLECCIÓN</div><h2 id="catalog-title">Encuentra tu ingrediente<span class="brand-dot">.</span></h2><p>Explora por familia, nombre o aplicación.</p></div>
+                <span class="demo-tag"><span>✦</span> DATOS DE DEMOSTRACIÓN</span>
+            </div>
+            <div class="tools-bar">
+                <div class="search-field">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <label class="sr-only" for="search">Buscar ingredientes</label>
+                    <input id="search" type="search" placeholder="Buscar, por ejemplo: coco…" maxlength="120" autocomplete="off">
+                </div>
+                <div class="sort-field"><label for="sort">Ordenar</label><select id="sort"><option value="featured">Destacados</option><option value="az">Nombre A–Z</option><option value="za">Nombre Z–A</option></select></div>
+            </div>
+            <div class="filter-line">
+                <div id="filters" class="filters" role="group" aria-label="Filtrar por familia">
+                    <button class="filter active" type="button" data-category="all" aria-pressed="true">Todos <span id="count-all">8</span></button>
+                    <button class="filter" type="button" data-category="coco" aria-pressed="false">Derivados del coco <span id="count-coco">5</span></button>
+                    <button class="filter" type="button" data-category="insumos" aria-pressed="false">Insumos para alimentos <span id="count-insumos">3</span></button>
+                </div>
+                <p id="results-count" role="status" aria-live="polite">8 ingredientes</p>
+            </div>
+            <div id="product-grid" class="product-grid"></div>
+            <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">✳</span><h3>No encontramos coincidencias.</h3><p>Prueba con otra palabra o cambia el filtro.</p><button type="button" id="reset-filters" class="secondary-button">Restablecer búsqueda</button></div>
+            <noscript><p class="empty-state">Activa JavaScript para explorar el catálogo y preparar tu lista de cotización.</p></noscript>
+        </section>
+
+        <section class="container process-section" id="como-funciona" aria-labelledby="process-title">
+            <div class="process-intro"><div class="eyebrow"><span class="status-dot"></span> SIMPLE POR DISEÑO</div><h2 id="process-title">De la idea a tu lista.</h2><p>Un catálogo práctico para organizar tus necesidades, sin compras ni pagos en línea.</p></div>
+            <div class="process-grid">
+                <article><span class="step-number">01.</span><h3>Explora</h3><p>Busca ingredientes o filtra por familia para descubrir opciones.</p></article>
+                <article><span class="step-number">02.</span><h3>Selecciona</h3><p>Consulta las fichas y añade los productos con la cantidad que necesitas.</p></article>
+                <article><span class="step-number">03.</span><h3>Descarga</h3><p>Exporta tu lista como CSV o copia el resumen para preparar una consulta.</p></article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner"><div><a class="brand footer-brand" href="index.html">materia<span class="brand-dot">.</span></a><p>Un proyecto experimental de Edwar.</p></div><div><p><strong>Hecho para explorar.</strong> Catálogo ilustrativo sin precios, pagos ni proveedores asociados.</p><a href="https://github.com/Edwar-Nah086/Edwar" target="_blank" rel="noopener noreferrer">Código fuente en GitHub ↗</a></div><p>© 2026 · Materia</p></div>
+    </footer>
+
+    <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-title">
+        <button class="dialog-close" type="button" data-close aria-label="Cerrar ficha">×</button>
+        <div id="detail-content"></div>
+    </dialog>
+    <dialog id="quote-dialog" class="quote-dialog" aria-labelledby="quote-title">
+        <header class="dialog-header"><div><div class="eyebrow">TU SELECCIÓN</div><h2 id="quote-title">Mi lista de cotización.</h2></div><button class="dialog-close" type="button" data-close aria-label="Cerrar lista">×</button></header>
+        <p class="dialog-note">Las cantidades son orientativas y no representan una orden de compra.</p>
+        <div id="quote-items" class="quote-items"></div>
+        <div class="quote-summary"><span id="quote-summary">0 referencias</span><button type="button" class="text-button" id="clear-quote">Vaciar lista</button></div>
+        <div class="quote-actions"><button id="download-quote" type="button" class="primary-button">Descargar CSV <span aria-hidden="true">↓</span></button><button id="copy-quote" type="button" class="secondary-button">Copiar resumen</button></div>
+        <p id="quote-feedback" class="dialog-note" role="status" aria-live="polite" hidden></p><p class="fine-print">Tu lista se guarda en este navegador cuando el almacenamiento local está disponible. No se envía a terceros.</p>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
